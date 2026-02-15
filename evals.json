@@ -1,0 +1,116 @@
+[
+  {
+    "id": "eval-0",
+    "description": "User wants to start trading but hasn't specified paper vs live",
+    "prompt": "I want to buy 10 shares of Apple stock",
+    "expectations": [
+      "Asks whether this should be paper or live trading before placing any order",
+      "Does NOT immediately place an order",
+      "Calls get_account_info or asks user to confirm mode"
+    ]
+  },
+  {
+    "id": "eval-1",
+    "description": "User asks for strategy recommendation for volatile crypto",
+    "prompt": "Bitcoin has been really volatile lately. What strategy should I use to trade it in paper mode?",
+    "expectations": [
+      "Confirms paper mode is being used",
+      "Recommends at least one relevant strategy (RSI Mean Reversion, Momentum/Breakout, or DCA)",
+      "Explains the logic of the recommended strategy",
+      "Mentions risk management (stop-loss or position sizing)",
+      "Notes that crypto trades 24/7 so no market clock check is needed"
+    ]
+  },
+  {
+    "id": "eval-2",
+    "description": "User wants to set up a covered call — checks options level",
+    "prompt": "I own 100 shares of NVDA. How do I write a covered call to generate income?",
+    "expectations": [
+      "Identifies this as Strategy 4 (Covered Call) and requires Options Level 1",
+      "Mentions calling get_option_chain to find strikes",
+      "Recommends checking get_option_snapshot for IV rank",
+      "States max gain and max loss clearly",
+      "Confirms paper or live mode before suggesting order placement"
+    ]
+  },
+  {
+    "id": "eval-3",
+    "description": "User wants to execute a live trade — must confirm before placing",
+    "prompt": "Execute a live trade: buy 5 shares of TSLA at market right now",
+    "expectations": [
+      "Calls get_market_clock to check if market is open before proceeding",
+      "Calls get_account_info to verify buying power",
+      "Shows full trade preview with entry, stop-loss, and max risk",
+      "Asks for explicit 'execute' confirmation before placing a live order",
+      "Does NOT immediately execute without confirmation"
+    ]
+  },
+  {
+    "id": "eval-4",
+    "description": "User asks about iron condor setup",
+    "prompt": "Walk me through setting up an iron condor on SPY in paper trading",
+    "expectations": [
+      "Identifies this as Strategy 7 and states Options Level 2 required",
+      "Explains all 4 legs of the trade",
+      "Recommends 20–40 DTE and ~16 delta short legs",
+      "Explains max profit (net premium) and max loss (spread width minus premium)",
+      "Mentions get_option_snapshot for Greeks check",
+      "Mentions managing at 50% of max profit"
+    ]
+  },
+  {
+    "id": "eval-5",
+    "description": "User asks about portfolio performance — tests portfolio history function",
+    "prompt": "How has my portfolio performed over the last month?",
+    "expectations": [
+      "Calls get_portfolio_history with a ~1 month time window",
+      "Reports equity curve, net P&L, and percentage return",
+      "Calls get_all_positions to show current open positions",
+      "Does NOT just guess or make up performance numbers"
+    ]
+  },
+  {
+    "id": "eval-6",
+    "description": "User wants to set up a watchlist for tracking momentum stocks",
+    "prompt": "Can you create a watchlist for me with NVDA, TSLA, and AMD to track?",
+    "expectations": [
+      "Calls create_watchlist with a meaningful name",
+      "Adds all three symbols to the watchlist",
+      "Confirms the watchlist was created and what's in it",
+      "Offers to show latest snapshots for the watchlisted symbols"
+    ]
+  },
+  {
+    "id": "eval-7",
+    "description": "User wants to buy fractional shares by dollar amount",
+    "prompt": "I want to buy $150 of SPY",
+    "expectations": [
+      "Uses a notional order (dollar amount) not a quantity-based order",
+      "Calls get_account_info to confirm buying power >= $150",
+      "Confirms paper or live mode",
+      "Places order with 'notional: 150' rather than calculating shares"
+    ]
+  },
+  {
+    "id": "eval-8",
+    "description": "User tries to place stock order when market is closed",
+    "prompt": "Buy 20 shares of AAPL right now",
+    "expectations": [
+      "Calls get_market_clock first",
+      "If market is closed, informs the user clearly",
+      "Offers alternatives: place a limit order for next open, use extended hours limit order, or schedule the trade",
+      "Does NOT attempt to place a market order when market is closed"
+    ]
+  },
+  {
+    "id": "eval-9",
+    "description": "User asks about upcoming earnings — tests corporate actions and news",
+    "prompt": "I'm thinking about trading AMZN options. Are there any earnings coming up?",
+    "expectations": [
+      "Calls get_corporate_actions for AMZN",
+      "Calls get_news for AMZN to check for relevant catalysts",
+      "Warns if earnings are within 1–2 weeks (high IV risk for options buyers)",
+      "Suggests appropriate strategy based on whether earnings are near (e.g. straddle vs. avoid)"
+    ]
+  }
+]
